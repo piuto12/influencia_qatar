@@ -8,6 +8,8 @@ import { Countdown } from "@/components/motion/Countdown";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "./Button";
+import { HeroPortrait } from "./HeroPortrait";
+import { Skyline, ZigzagEdge } from "./QatarMotifs";
 import { getBranding } from "@/modules/content/queries";
 import { mediaUrl } from "@/modules/content/media";
 
@@ -31,6 +33,8 @@ export async function Hero() {
     <section className="relative isolate overflow-hidden bg-[image:var(--gradient-hero)] text-white">
       <CircleField className="absolute -left-40 -top-40 -z-10 w-[40rem] opacity-80 sm:w-[52rem]" />
       <CircleField className="absolute -bottom-52 -right-40 -z-10 w-[36rem] opacity-70 sm:w-[48rem]" />
+      <Skyline className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 w-full text-white/10" />
+      <span aria-hidden lang="ar" className="absolute bottom-8 left-[3%] -z-10 hidden select-none font-serif text-[10rem] leading-none text-black/10 sm:block">قطر</span>
       <span aria-hidden className="absolute right-[-2%] top-16 -z-10 select-none font-display text-[22vw] uppercase leading-none text-black/10">{edition.editionLabel.replace(/\s/g, "")}</span>
 
       <div className="mx-auto grid min-h-[85svh] sm:min-h-[100svh] max-w-7xl items-center gap-8 px-5 pb-16 pt-28 lg:grid-cols-[1.15fr_0.85fr]">
@@ -56,13 +60,15 @@ export async function Hero() {
         </div>
 
         <ImageReveal delay={0.2} className={`relative mx-auto aspect-[4/5] w-full max-w-md ${photo ? "" : "hidden lg:block"}`}>
-          <div aria-hidden className="absolute inset-[8%] rounded-full bg-black/15 ring-1 ring-white/25" />
+          {(!photo || circle) && <div aria-hidden className="absolute inset-[8%] rounded-full bg-black/15 ring-1 ring-white/25" />}
           {photo && circle ? (
             <div className="absolute inset-[8%] overflow-hidden rounded-full ring-2 ring-white/40">
               <Image src={photo} alt={alt} fill priority sizes="(min-width:1024px) 36vw, 80vw" className="object-cover object-top" />
             </div>
           ) : photo ? (
-            <Image src={photo} alt={alt} fill priority sizes="(min-width:1024px) 40vw, 90vw" className="object-contain object-bottom" />
+            <HeroPortrait name={edition.speaker} role={`Speaker, ${edition.title} ${edition.editionLabel}`}>
+              <Image src={photo} alt={alt} fill priority sizes="(min-width:1024px) 40vw, 90vw" className="object-contain object-bottom" />
+            </HeroPortrait>
           ) : (
             <div className="absolute inset-0 flex items-end justify-center pb-6 text-center text-xs uppercase tracking-[0.3em] text-white/80">
               {edition.speaker}
@@ -70,6 +76,7 @@ export async function Hero() {
           )}
         </ImageReveal>
       </div>
+      <ZigzagEdge className="pointer-events-none absolute inset-x-0 -bottom-px h-6 w-full text-[color:var(--surface)]" />
     </section>
   );
 }
