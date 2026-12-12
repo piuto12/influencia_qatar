@@ -1,0 +1,235 @@
+{
+  "site": {
+    "brand": "Influencia",
+    "title": "Influencia Edition 3: Programming 2027",
+    "description": "Seven hours with Dr. Rashid Gazzali to review 2026 and plan 2027. Saturday 19 December 2026 at Hotel Tiara, Calicut. 200 seats.",
+    "accent": "#C8102E",
+    "accentDark": "#A50D26"
+  },
+  "nav": {
+    "cta": "Reserve a seat",
+    "panelCta": "Reserve your seat"
+  },
+  "event": {
+    "kicker": "PROGRAMMING 2027",
+    "title": "Influencia Edition 3",
+    "dateLabel": "Saturday, 19 December 2026",
+    "startIso": "2026-12-19T00:00:00+05:30",
+    "icsDate": "20261219",
+    "venue": "Hotel Tiara",
+    "city": "Calicut, Kerala, India",
+    "duration": "Seven hours",
+    "durationNote": "With Dr. Rashid Gazzali",
+    "capacity": "200 seats"
+  },
+  "hero": {
+    "headline": "Design your 2027 in one day\nwith Dr. Rashid Gazzali",
+    "sub": "Seven hours on influence, collaborative leadership and the PRP Framework. Review 2026, then leave with a plan for the year ahead.",
+    "cta": "Reserve your seat on WhatsApp",
+    "proof": "Limited to 200 seats. Edition 3 of Influencia.",
+    "countdownLabel": "COUNTDOWN TO 19 DECEMBER 2026",
+    "image": "assets/speaker.webp",
+    "imageAlt": "Portrait of the speaker for Influencia Edition 3",
+    "imageName": "Dr. Rashid Gazzali",
+    "imageRole": "Speaker, Influencia Edition 3"
+  },
+  "whatsapp": {
+    "message": "Hi, I want to reserve a seat for Influencia Edition 3.",
+    "contacts": [
+      {
+        "name": "Office",
+        "phone": "+91 8589990060"
+      },
+      {
+        "name": "Sahla",
+        "phone": "+91 9544724262"
+      },
+      {
+        "name": "Basil Baby",
+        "phone": "+91 9207097235"
+      }
+    ]
+  },
+  "reel": {
+    "scenes": [
+      {
+        "type": "text",
+        "kicker": "INFLUENCIA EDITION 3",
+        "headline": "2026",
+        "big": true,
+        "sub": "Reflect on the year behind you"
+      },
+      {
+        "type": "text",
+        "kicker": "MAGNETIC INFLUENCE",
+        "headline": "Become a person others naturally trust and follow",
+        "big": false,
+        "sub": ""
+      },
+      {
+        "type": "text",
+        "kicker": "COLLABORATIVE LEADERSHIP",
+        "headline": "Lead with and through people, in business and in life",
+        "big": false,
+        "sub": ""
+      },
+      {
+        "type": "prp",
+        "kicker": "THE PRP FRAMEWORK",
+        "headline": "",
+        "big": false,
+        "sub": ""
+      },
+      {
+        "type": "text",
+        "kicker": "PROGRAMMING 2027",
+        "headline": "2027",
+        "big": true,
+        "sub": "Saturday 19 December 2026, Hotel Tiara, Calicut"
+      }
+    ]
+  },
+  "benefits": {
+    "kicker": "WHAT YOU GET",
+    "heading": "A year reviewed, a year planned",
+    "sub": "Six parts of the day, each built around something you can use on Monday morning.",
+    "items": [
+      {
+        "title": "Reflect on 2026, design 2027",
+        "body": "A structured look back at the year, and a deliberate plan for the year ahead."
+      },
+      {
+        "title": "Magnetic Influence",
+        "body": "Become a person others naturally trust and follow."
+      },
+      {
+        "title": "Collaborative Leadership",
+        "body": "Lead with and through people, in business and in life."
+      },
+      {
+        "title": "The PRP Framework in practice",
+        "body": "Hands on application across personal, relational and professional life."
+      },
+      {
+        "title": "Leadership and professional development",
+        "body": "Practical growth for working professionals, owners and leaders."
+      },
+      {
+        "title": "Personal guidance",
+        "body": "Direct guidance from Dr. Rashid Gazzali throughout the seven hours."
+      }
+    ]
+  },
+  "tagline": {
+    "text": "Look back at 2026 with clear eyes. Walk into 2027 with a plan you chose yourself."
+  },
+  "pillars": {
+    "kicker": "THE FRAMEWORK",
+    "heading": "The PRP Framework",
+    "sub": "Three pillars that cover how you run yourself, how you treat people and how you work.",
+    "items": [
+      {
+        "letter": "P",
+        "title": "Program Personal Mastery",
+        "body": "Take charge of your own habits, focus and direction."
+      },
+      {
+        "letter": "R",
+        "title": "Strengthen Relationships",
+        "body": "Build trust, communication and connection with the people around you."
+      },
+      {
+        "letter": "P",
+        "title": "Elevate Professional Excellence",
+        "body": "Raise the standard of your work, leadership and results."
+      }
+    ]
+  },
+  "how": {
+    "kicker": "HOW IT WORKS",
+    "heading": "Three steps to your seat",
+    "steps": [
+      {
+        "title": "Message the team",
+        "body": "Send a WhatsApp message to the office or to Sahla or Basil Baby."
+      },
+      {
+        "title": "Register and pay",
+        "body": "The team confirms your registration and the payment options for your seat."
+      },
+      {
+        "title": "Show your QR at check in",
+        "body": "Confirmed participants get a personal QR code to scan on the day."
+      }
+    ],
+    "audienceHeading": "Who it is for",
+    "audience": [
+      "Entrepreneurs",
+      "Corporate professionals",
+      "College faculty",
+      "Students",
+      "Business owners",
+      "Managers and leaders",
+      "General public"
+    ],
+    "proof": {
+      "kicker": "PARTICIPANT PROOF",
+      "quote": "{{testimonial}}",
+      "author": "{{participant name and role}}"
+    }
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "heading": "Questions before you register",
+    "items": [
+      {
+        "q": "When and where is it?",
+        "a": "Saturday 19 December 2026 at Hotel Tiara, Calicut, Kerala, India."
+      },
+      {
+        "q": "How long is the programme?",
+        "a": "Seven hours with Dr. Rashid Gazzali. The start time is {{start time}}."
+      },
+      {
+        "q": "How many seats are there?",
+        "a": "200. Seats are confirmed through registration, so message the team early."
+      },
+      {
+        "q": "What does it cost?",
+        "a": "{{price}}. Refund and cancellation terms: {{refund policy}}."
+      },
+      {
+        "q": "Who should attend?",
+        "a": "Entrepreneurs, corporate professionals, college faculty, students, business owners, managers, leaders and the general public."
+      },
+      {
+        "q": "What is the PRP Framework?",
+        "a": "Three pillars: Program Personal Mastery, Strengthen Relationships and Elevate Professional Excellence. The day applies them to your own plans."
+      },
+      {
+        "q": "How do I register?",
+        "a": "Message the office on WhatsApp at +91 8589990060. The team will guide you through registration and payment."
+      }
+    ]
+  },
+  "final": {
+    "heading": "Reserve your seat for 19 December",
+    "text": "Limited to 200 seats at Hotel Tiara, Calicut. Fill in your details and we will open WhatsApp with them ready to send.",
+    "formTitle": "Tell us who is coming",
+    "formButton": "Send details on WhatsApp",
+    "roles": [
+      "Entrepreneur",
+      "Corporate professional",
+      "College faculty member",
+      "Student",
+      "Business owner",
+      "Manager or leader",
+      "Member of the general public"
+    ]
+  },
+  "footer": {
+    "text": "Influencia Edition 3. Organised by Dr. Rashid Gazzali and the Influencia Team.",
+    "privacyUrl": "https://github.com/piuto12/influencia_qatar/blob/main/docs/legal/privacy-policy.md",
+    "termsUrl": "https://github.com/piuto12/influencia_qatar/blob/main/docs/legal/terms-and-conditions.md"
+  }
+}

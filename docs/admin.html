@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Content admin | Influencia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C8102E'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#C8102E;--accent-dark:#A50D26;--surface:#FFF1F3;--text:#2B0A10;--muted:#7A3B46;--line:#F2C6CE;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:24px;color:var(--text);background:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,input,textarea,select{font:inherit;color:inherit}
+.muted{color:var(--muted)}
+h1{font-size:24px;line-height:32px;font-weight:600}h2{font-size:20px;line-height:28px;font-weight:600}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
+.btn{padding:8px 12px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;font-size:14px;line-height:20px;cursor:pointer;text-decoration:none;display:inline-block;transition:background-color 300ms var(--ease),transform 300ms var(--ease)}
+.btn:hover{background:var(--accent-dark)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--text);border-color:var(--line)}.btn.ghost:hover{background:var(--surface)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{padding:4px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:12px;line-height:16px;font-weight:600}
+.pill.dirty{background:var(--accent);color:#fff;border-color:var(--accent)}
+.layout{display:grid;gap:24px;padding:24px;max-width:1120px;margin:0 auto}
+@media(min-width:860px){.layout{grid-template-columns:220px 1fr}}
+.side{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+@media(min-width:860px){.side{flex-direction:column;position:sticky;top:96px;align-self:start}}
+.side button{text-align:left;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:500;transition:background-color 300ms var(--ease)}
+.side button:hover{background:var(--surface)}
+.side button[aria-current=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff;display:grid;gap:16px}
+.field{display:grid;gap:4px}
+.field>label,.lbl{font-size:14px;line-height:20px;font-weight:500}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+input:hover,textarea:hover,select:hover{border-color:var(--accent)}
+textarea{resize:vertical;min-height:72px}
+input[type=color]{width:56px;height:40px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:16px;min-width:0}
+legend{padding:0 8px;font-weight:600;font-size:14px}
+.item{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;background:var(--surface)}
+.item .tools{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.mini{padding:4px 8px;font-size:12px;line-height:16px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
+.mini:hover{background:var(--surface)}
+.strrow{display:flex;gap:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);background:var(--text);color:#fff;padding:12px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity 500ms var(--ease),transform 500ms var(--ease);z-index:50;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition-duration:0ms!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div><h1>Content admin</h1><p class="muted" style="font-size:14px;line-height:20px">Edit every word on the Influencia page.</p></div>
+  <div class="row" id="actions" hidden>
+    <span class="pill" id="state">Saved</span>
+    <a class="btn ghost" href="index.html" target="_blank" rel="noopener">View site</a>
+    <button class="btn ghost" id="dl" type="button">Download JSON</button>
+    <label class="btn ghost" style="cursor:pointer">Import JSON<input id="imp" type="file" accept="application/json" hidden></label>
+    <button class="btn ghost" id="discard" type="button">Discard changes</button>
+    <button class="btn" id="save" type="button">Save to GitHub</button>
+  </div>
+</header>
+
+<main>
+<div class="layout" id="connect">
+  <div class="card" style="grid-column:1/-1;max-width:640px;margin:0 auto;width:100%">
+    <h2>Connect to GitHub</h2>
+    <p class="muted" style="font-size:14px;line-height:20px">Saving writes <b>docs/content.json</b> in your repository, and the site updates about a minute later. Create a fine grained personal access token at github.com/settings/personal-access-tokens with access to this one repository and the permission <b>Contents: Read and write</b>. The token stays in this browser and is only sent to api.github.com.</p>
+    <div class="field"><label for="c-repo">Repository (owner/name)</label><input id="c-repo" type="text" value="piuto12/influencia_qatar" autocomplete="off"></div>
+    <div class="row"><div class="field" style="flex:1;min-width:120px"><label for="c-branch">Branch</label><input id="c-branch" type="text" value="main"></div><div class="field" style="flex:2;min-width:200px"><label for="c-path">File path</label><input id="c-path" type="text" value="docs/content.json"></div></div>
+    <div class="field"><label for="c-token">Personal access token</label><input id="c-token" type="password" autocomplete="off" placeholder="github_pat_..."><p class="err" id="c-err" style="color:var(--accent-dark);font-size:14px;line-height:20px;font-weight:500"></p></div>
+    <label class="row" style="font-size:14px"><input type="checkbox" id="c-remember"> Remember the token on this device</label>
+    <div class="row"><button class="btn" id="c-go" type="button">Connect and load</button><button class="btn ghost" id="c-local" type="button">Edit without GitHub</button><button class="btn ghost hide" id="c-forget" type="button">Forget saved token</button></div>
+    <p class="muted" style="font-size:12px;line-height:16px">Edit without GitHub loads the content from this site so you can download the changed file and upload it yourself.</p>
+  </div>
+</div>
+
+<div class="layout hide" id="editor"><nav class="side" id="side" aria-label="Sections"></nav><section id="pane" aria-live="polite"></section></div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let data=null,orig='',sha=null,cfg=null,dirty=false,section=null;
+const say=(m)=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>t.classList.remove('show'),3500)};
+const pretty=k=>k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function mark(){dirty=JSON.stringify(data,null,2)!==orig;$('state').textContent=dirty?'Unsaved changes':'Saved';$('state').classList.toggle('dirty',dirty)}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+// generic editor: builds a control for any JSON value
+function blank(v){if(typeof v==='string')return '';if(typeof v==='boolean')return false;if(typeof v==='number')return 0;if(Array.isArray(v))return [];if(v&&typeof v==='object'){const o={};for(const k in v)o[k]=blank(v[k]);return o}return ''}
+function node(parent,key,label){
+  const v=parent[key],name=label||pretty(String(key));
+  if(typeof v==='string'){
+    const w=el('div','field');const id='f'+Math.random().toString(36).slice(2);
+    w.append(el('label',null,esc(name)));w.firstChild.htmlFor=id;
+    let inp;
+    if(/^(accent|accentDark)$/.test(String(key))||/^#[0-9a-f]{6}$/i.test(v)&&/color/i.test(String(key))){inp=el('input');inp.type='color'}
+    else if(v.length>60||v.includes('\n')){inp=el('textarea');inp.rows=Math.min(8,Math.max(3,Math.ceil(v.length/70)))}
+    else{inp=el('input');inp.type='text'}
+    inp.id=id;inp.value=v;inp.oninput=()=>{parent[key]=inp.value;mark()};w.append(inp);return w}
+  if(typeof v==='boolean'){const w=el('label','row');const c=el('input');c.type='checkbox';c.checked=v;c.onchange=()=>{parent[key]=c.checked;mark()};w.append(c,document.createTextNode(' '+name));return w}
+  if(typeof v==='number'){const w=el('div','field');w.append(el('label',null,esc(name)));const i=el('input');i.type='number';i.value=v;i.oninput=()=>{parent[key]=Number(i.value);mark()};w.append(i);return w}
+  if(Array.isArray(v)){
+    const fs=el('fieldset');fs.append(el('legend',null,esc(name)));const list=el('div');list.style.cssText='display:grid;gap:12px';
+    const prim=v.length?typeof v[0]!=='object':false||/audience|roles/i.test(String(key));
+    const draw=()=>{list.innerHTML='';v.forEach((it,i)=>{
+      const mv=(d)=>{const j=i+d;if(j<0||j>=v.length)return;[v[i],v[j]]=[v[j],v[i]];mark();draw()};
+      const rm=()=>{v.splice(i,1);mark();draw()};
+      if(typeof it!=='object'){const r=el('div','strrow');const inp=el('input');inp.type='text';inp.value=it;inp.setAttribute('aria-label',name+' '+(i+1));inp.oninput=()=>{v[i]=inp.value;mark()};
+        const bu=el('button','mini','Up');bu.type='button';bu.onclick=()=>mv(-1);const bd=el('button','mini','Down');bd.type='button';bd.onclick=()=>mv(1);const br=el('button','mini','Remove');br.type='button';br.onclick=rm;r.append(inp,bu,bd,br);list.append(r)}
+      else{const card=el('div','item');const tools=el('div','tools');tools.append(el('b',null,esc(name)+' '+(i+1)));const g=el('div','row');
+        [['Up',()=>mv(-1)],['Down',()=>mv(1)],['Remove',rm]].forEach(([t,f])=>{const b=el('button','mini',t);b.type='button';b.onclick=f;g.append(b)});tools.append(g);card.append(tools);
+        for(const k in it)card.append(node(it,k));list.append(card)}
+    })};
+    draw();fs.append(list);
+    const add=el('button','btn ghost','Add '+esc(name.toLowerCase()));add.type='button';add.style.justifySelf='start';
+    add.onclick=()=>{const t=v.length?(typeof v[0]==='object'?blank(v[0]):''):'';v.push(t);mark();draw()};
+    fs.append(add);return fs}
+  if(v&&typeof v==='object'){const fs=el('fieldset');fs.append(el('legend',null,esc(name)));for(const k in v)fs.append(node(v,k));return fs}
+  return el('div');
+}
+function showSection(k){section=k;[...$('side').children].forEach(b=>b.setAttribute('aria-current',String(b.dataset.k===k)));
+  const pane=$('pane');pane.innerHTML='';const c=el('div','card');c.append(el('h2',null,esc(pretty(k))));
+  const v=data[k];if(v&&typeof v==='object'&&!Array.isArray(v)){for(const x in v)c.append(node(v,x))}else c.append(node(data,k));pane.append(c)}
+function open(json,sh){data=json;orig=JSON.stringify(json,null,2);sha=sh;mark();
+  $('connect').classList.add('hide');$('editor').classList.remove('hide');$('actions').hidden=false;
+  const side=$('side');side.innerHTML='';Object.keys(data).forEach(k=>{const b=el('button',null,esc(pretty(k)));b.type='button';b.dataset.k=k;b.onclick=()=>showSection(k);side.append(b)});
+  showSection(section&&data[section]?section:Object.keys(data)[0])}
+
+// GitHub
+const b64=s=>btoa(unescape(encodeURIComponent(s)));const unb64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const api=()=>'https://api.github.com/repos/'+cfg.repo+'/contents/'+cfg.path.split('/').map(encodeURIComponent).join('/');
+const hdr=()=>({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+function readCfg(){return{repo:$('c-repo').value.trim(),branch:$('c-branch').value.trim()||'main',path:$('c-path').value.trim(),token:$('c-token').value.trim()}}
+function err(m){$('c-err').textContent=m}
+async function connect(){
+  err('');cfg=readCfg();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(cfg.repo))return err('Enter the repository as owner/name.');
+  if(!cfg.path)return err('Enter the file path.');
+  if(!cfg.token)return err('Paste your personal access token.');
+  $('c-go').disabled=true;
+  try{
+    const r=await fetch(api()+'?ref='+encodeURIComponent(cfg.branch),{headers:hdr()});
+    if(r.status===401||r.status===403)throw new Error('GitHub rejected the token. Check that it has Contents read and write access to this repository.');
+    if(r.status===404)throw new Error('File not found. Check the repository, branch and path, and upload content.json first.');
+    if(!r.ok)throw new Error('GitHub returned an error ('+r.status+'). Try again in a moment.');
+    const j=await r.json();const parsed=JSON.parse(unb64(j.content));
+    const store=$('c-remember').checked?localStorage:sessionStorage;localStorage.removeItem('infl-admin');sessionStorage.removeItem('infl-admin');
+    store.setItem('infl-admin',JSON.stringify(cfg));
+    open(parsed,j.sha);say('Content loaded.');
+  }catch(e){err(e.message||'Could not connect. Check your internet connection.')}
+  finally{$('c-go').disabled=false}
+}
+async function save(){
+  if(!cfg){say('Connect to GitHub to save, or use Download JSON.');return}
+  $('save').disabled=true;
+  try{
+    const body={message:'Update site content from admin',content:b64(JSON.stringify(data,null,2)+'\n'),sha,branch:cfg.branch};
+    const r=await fetch(api(),{method:'PUT',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.status===409||r.status===422)throw new Error('The file changed on GitHub since you loaded it. Download your JSON, reload this page and try again.');
+    if(r.status===401||r.status===403)throw new Error('GitHub rejected the token. It may have expired or lack write access.');
+    if(!r.ok)throw new Error('Save failed ('+r.status+'). Your edits are still here.');
+    const j=await r.json();sha=j.content.sha;orig=JSON.stringify(data,null,2);mark();say('Saved. The site updates in about a minute.');
+  }catch(e){say(e.message||'Save failed. Your edits are still here.')}
+  finally{$('save').disabled=false}
+}
+$('c-go').onclick=connect;
+$('c-token').addEventListener('keydown',e=>{if(e.key==='Enter')connect()});
+$('c-local').onclick=async()=>{try{const r=await fetch('content.json',{cache:'no-store'});if(!r.ok)throw 0;cfg=null;open(await r.json(),null);say('Loaded from the site. Use Download JSON to save your changes.')}catch(e){err('Could not load content.json from this site.')}};
+$('save').onclick=save;
+$('dl').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));a.download='content.json';document.body.append(a);a.click();a.remove()};
+$('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(typeof j!=='object'||!j)throw 0;data=j;mark();open(j,sha);dirty=true;mark();say('File imported. Review it, then save.')}catch(x){say('That file is not valid JSON.')}e.target.value=''};
+$('discard').onclick=()=>{if(!dirty){say('Nothing to discard.');return}if(confirm('Discard all unsaved changes?')){data=JSON.parse(orig);open(data,sha);say('Changes discarded.')}};
+$('c-forget').onclick=()=>{localStorage.removeItem('infl-admin');sessionStorage.removeItem('infl-admin');$('c-token').value='';$('c-forget').classList.add('hide');say('Saved token removed.')};
+try{const s=localStorage.getItem('infl-admin')||sessionStorage.getItem('infl-admin');if(s){const c=JSON.parse(s);$('c-repo').value=c.repo;$('c-branch').value=c.branch;$('c-path').value=c.path;$('c-token').value=c.token;$('c-remember').checked=!!localStorage.getItem('infl-admin');$('c-forget').classList.remove('hide')}}catch(e){}
+</script>
+</body>
+</html>
