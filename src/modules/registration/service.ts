@@ -2,7 +2,7 @@ import { normalizePhone, registrationSchema, statusLookupSchema, type Registrati
 
 export type RegistrationErrorCode =
   | "validation" | "registration_closed" | "deadline_passed" | "duplicate_registration"
-  | "capacity_full" | "edition_not_found" | "unavailable" | "rate_limited";
+  | "capacity_full" | "edition_not_found" | "unavailable" | "rate_limited" | "captcha";
 
 export type RegisterResult =
   | { ok: true; reference: string }

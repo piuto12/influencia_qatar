@@ -1,6 +1,7 @@
 "use server";
 import { headers } from "next/headers";
 import { rateLimitShared } from "@/lib/rate-limit";
+import { verifyCaptcha } from "@/lib/captcha";
 import { getActiveEdition } from "@/modules/events/active-edition";
 import { supabaseRegistrationRepository as repo } from "./repository";
 import { notify } from "@/modules/notifications/service";
@@ -21,6 +22,7 @@ export async function submitRegistration(_prev: RegisterState, formData: FormDat
   // Two limits: a generous per-network ceiling (many people can share one college / hotel Wi-Fi) and a strict per-person one.
   const keys = registrationLimitKeys(await clientIp(), raw.email);
   if (!(await rateLimitShared(keys.network, 30, 10 * 60_000)) || !(await rateLimitShared(keys.person, 5, 10 * 60_000))) return { ok: false, code: "rate_limited" };
+  if (!(await verifyCaptcha(raw["cf-turnstile-response"], await clientIp()))) return { ok: false, code: "captcha" };
   // Honeypot: bots fill the hidden field. Never claim success (a real person whose browser autofilled it must not think they registered).
   if (typeof raw.hp_check_7f3a === "string" && raw.hp_check_7f3a.length > 0) return { ok: false, code: "validation" };
   try {
@@ -33,12 +35,14 @@ export async function submitRegistration(_prev: RegisterState, formData: FormDat
   }
 }
 
-export type StatusState = StatusResult | { error: "rate_limited" | "unavailable" } | null;
+export type StatusState = StatusResult | { error: "rate_limited" | "unavailable" | "captcha" } | null;
 
 export async function checkStatus(_prev: StatusState, formData: FormData): Promise<StatusState> {
   if (!(await rateLimitShared(await clientKey("status"), 10, 10 * 60_000))) return { error: "rate_limited" };
+  const input = Object.fromEntries(formData.entries());
+  if (!(await verifyCaptcha(input["cf-turnstile-response"], await clientIp()))) return { error: "captcha" };
   try {
-    return await lookupStatus(Object.fromEntries(formData.entries()), repo);
+    return await lookupStatus(input, repo);
   } catch {
     return { error: "unavailable" };
   }

@@ -31,6 +31,9 @@ const mfa = env.ADMIN_MFA ?? "optional";
 if (!["off", "optional", "required"].includes(mfa)) errors.push(`ADMIN_MFA must be off|optional|required (got "${mfa}")`);
 else if (production && mfa !== "required") warnings.push(`ADMIN_MFA=${mfa} — set "required" for production so super/finance admins must use two-step verification`);
 
+if (production && !(env.TURNSTILE_SECRET_KEY && env.NEXT_PUBLIC_TURNSTILE_SITE_KEY)) warnings.push("Turnstile CAPTCHA keys not set — public forms (registration, status lookup) have no bot protection beyond rate limits and a honeypot");
+if (production && env.CAPTCHA === "required" && !env.TURNSTILE_SECRET_KEY) errors.push("CAPTCHA=required but TURNSTILE_SECRET_KEY is not set");
+
 console.log(`Environment check (${production ? "PRODUCTION" : "development"} rules)`);
 if (ok.length) console.log("  ok:       " + ok.join(", "));
 for (const w of warnings) console.log("  warning:  " + w);

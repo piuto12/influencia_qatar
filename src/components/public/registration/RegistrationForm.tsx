@@ -6,6 +6,7 @@ import { CATEGORIES } from "@/modules/registration/categories";
 import { waLink } from "@/modules/events/site-content";
 import { Field, inputCls } from "./Field";
 import { PaymentPanel } from "./PaymentPanel";
+import { Turnstile } from "../Turnstile";
 
 const MESSAGES: Record<string, string> = {
   registration_closed: "Registration is currently closed.",
@@ -16,6 +17,7 @@ const MESSAGES: Record<string, string> = {
   rate_limited: "Too many attempts from your network. Please wait a few minutes and try again, or contact the team on WhatsApp.",
   unavailable: "We couldn’t complete your registration right now. Please try again in a few minutes or contact the team.",
   validation: "Please correct the highlighted fields.",
+  captcha: "We could not confirm the security check. Please complete it and submit again.",
 };
 
 export function RegistrationForm({ editionTitle, editionLabel, officeWa }: { editionTitle: string; editionLabel: string; officeWa: string | null }) {
@@ -87,6 +89,8 @@ export function RegistrationForm({ editionTitle, editionLabel, officeWa }: { edi
         </label>
         {e("consent") && <p id="consent-err" role="alert" className="mt-1 text-sm text-crimson">{e("consent")![0]}</p>}
       </div>
+
+      <Turnstile resetKey={state} />
 
       <button type="submit" disabled={pending} className="rounded-full bg-crimson px-8 py-4 text-sm font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-maroon disabled:opacity-60">
         {pending ? "Submitting…" : "Submit registration"}
