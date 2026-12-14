@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { submitRegistration, type RegisterState } from "@/modules/registration/actions";
-import { CATEGORIES } from "@/modules/registration/categories";
+import { PUBLIC_CATEGORIES } from "@/modules/registration/categories";
 import { waLink } from "@/modules/events/site-content";
 import { Field, inputCls } from "./Field";
 import { PaymentPanel } from "./PaymentPanel";
@@ -69,7 +69,7 @@ export function RegistrationForm({ editionTitle, editionLabel, officeWa }: { edi
         <Field label="Participant category" name="category" errors={e("category")}>
           <select {...sel("category")} defaultValue="" required>
             <option value="" disabled>Select…</option>
-            {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+            {PUBLIC_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
           </select>
         </Field>
         <Field label="Attended a previous Influencia?" name="previous_participation" errors={e("previous_participation")}>

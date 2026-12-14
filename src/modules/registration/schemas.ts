@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-import { CATEGORIES } from "./categories";
-export { CATEGORIES };
+import { CATEGORIES, PUBLIC_CATEGORIES } from "./categories";
+export { CATEGORIES, PUBLIC_CATEGORIES };
 
-const categoryValues = CATEGORIES.map((c) => c.value) as [string, ...string[]];
+const categoryValues = PUBLIC_CATEGORIES.map((c) => c.value) as [string, ...string[]];
 
 /** Strip control characters and collapse whitespace. */
 export function clean(s: string): string {

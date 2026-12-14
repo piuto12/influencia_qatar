@@ -8,3 +8,6 @@ export const CATEGORIES = [
   { value: "manager_leader", label: "Manager / leader" },
   { value: "general_public", label: "General public" },
 ] as const;
+
+/** What new registrants can choose. "student" stays in CATEGORIES so older registrations still show a label in the admin panel, but it is no longer offered or accepted. */
+export const PUBLIC_CATEGORIES = CATEGORIES.filter((c) => c.value !== "student");

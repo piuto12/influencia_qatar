@@ -21,7 +21,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
           <label className="text-sm">Title<input name="title" required placeholder="Influencia – Edition 4" className={`${field} mt-1`} /></label>
           <label className="text-sm">Subtitle<input name="subtitle" className={`${field} mt-1`} /></label>
           <label className="text-sm">Starts (IST)<input name="starts_at" type="datetime-local" className={`${field} mt-1`} /></label>
-          <label className="text-sm">Capacity<input name="capacity" type="number" min={0} defaultValue={200} className={`${field} mt-1`} /></label>
+          <label className="text-sm">Capacity<input name="capacity" type="number" min={0} defaultValue={100} className={`${field} mt-1`} /></label>
           <label className="text-sm">Venue<input name="venue_name" className={`${field} mt-1`} /></label>
           <label className="text-sm">City<input name="venue_city" className={`${field} mt-1`} /></label>
           <div className="sm:col-span-2"><button className={btn}>Create edition</button></div></form></Card>

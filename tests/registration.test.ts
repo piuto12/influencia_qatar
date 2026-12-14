@@ -44,9 +44,10 @@ describe("schemas", () => {
     expect(r.success).toBe(false);
     if (!r.success) expect(Object.keys(r.error.flatten().fieldErrors)).toEqual(expect.arrayContaining(["category", "email", "consent"]));
   });
-  it("accepts all seven categories", () => {
-    for (const c of ["entrepreneur","corporate_professional","college_faculty","student","business_owner","manager_leader","general_public"])
+  it("accepts the six public categories and no longer accepts student", () => {
+    for (const c of ["entrepreneur","corporate_professional","college_faculty","business_owner","manager_leader","general_public"])
       expect(registrationSchema.safeParse({ ...valid, category: c }).success).toBe(true);
+    expect(registrationSchema.safeParse({ ...valid, category: "student" }).success).toBe(false);
   });
 });
 
