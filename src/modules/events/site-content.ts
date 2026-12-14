@@ -23,7 +23,7 @@ export const edition = {
 } as const;
 
 export const audience = [
-  "Entrepreneurs", "Corporate professionals", "College faculty", "Students",
+  "Entrepreneurs", "Corporate professionals", "College faculty",
   "Business owners", "Managers and leaders", "General public",
 ] as const;
 

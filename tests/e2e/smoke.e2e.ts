@@ -16,7 +16,7 @@ describe("public site", () => {
   });
   it("registration page offers all seven categories", async () => {
     const html = await (await get("/register")).text();
-    for (const c of ["Entrepreneur", "Corporate professional", "College faculty", "Student", "Business owner", "Manager / leader", "General public"]) expect(html).toContain(c);
+    for (const c of ["Entrepreneur", "Corporate professional", "College faculty", "Business owner", "Manager / leader", "General public"]) expect(html).toContain(c);
   });
   it("does not expose the WhatsApp group link or the technology header", async () => {
     const r = await get("/"); expect(r.headers.get("x-powered-by")).toBeNull();

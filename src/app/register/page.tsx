@@ -33,7 +33,7 @@ export default async function Page() {
   const e = await getActiveEdition();
   return (
     <PageShell title="Reserve Your Seat" eyebrow={`${e.editionLabel} · ${e.dateLabel}`}>
-      <p className="mb-6 text-charcoal/80">Open to entrepreneurs, corporate professionals, college faculty, students, business owners, managers and leaders, and the general public. Registration is paid; seats are confirmed after payment verification and organizer approval.</p>
+      <p className="mb-6 text-charcoal/80">Open to entrepreneurs, corporate professionals, college faculty, business owners, managers and leaders, and the general public. Registration is paid; seats are confirmed after payment verification and organizer approval.</p>
       <Suspense fallback={null}><Facts code={e.code} /></Suspense>
       <Suspense fallback={<p>Loading the form…</p>}><Form /></Suspense>
     </PageShell>
