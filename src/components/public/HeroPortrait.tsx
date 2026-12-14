@@ -50,15 +50,15 @@ export function HeroPortrait({ children, name, role }: { children: ReactNode; na
       onPointerLeave={() => { mx.set(0); my.set(0); }}
     >
       <motion.div className="absolute inset-0" style={{ x: archX, y: archY }}>
-        <motion.div className="absolute inset-0" initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }}>{arch}</motion.div>
+        <motion.div className="absolute inset-0" initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease }}>{arch}</motion.div>
       </motion.div>
       <motion.div className="absolute inset-0" style={{ x: personX, y: personY }}>
-        <motion.div className="absolute inset-0" initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.25, ease }}>
-          <motion.div className="absolute inset-0" animate={{ y: [0, -8, 0] }} transition={{ duration: 7, delay: 1.4, repeat: Infinity, ease: "easeInOut" }}>{children}</motion.div>
+        <motion.div className="absolute inset-0" initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease }}>
+          <motion.div className="absolute inset-0" animate={{ y: [0, -8, 0] }} transition={{ duration: 7, delay: 2.2, repeat: Infinity, ease: "easeInOut" }}>{children}</motion.div>
         </motion.div>
       </motion.div>
       <motion.div className="absolute inset-0" style={{ x: chipX, y: chipY }}>
-        <motion.div className="absolute inset-0" initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease }}>{chip}</motion.div>
+        <motion.div className="absolute inset-0" initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 1.2, ease }}>{chip}</motion.div>
       </motion.div>
     </div>
   );

@@ -59,7 +59,7 @@ export async function Hero() {
           </div>
         </div>
 
-        <ImageReveal delay={0.2} className={`relative mx-auto aspect-[4/5] w-full max-w-md ${photo ? "" : "hidden lg:block"}`}>
+        <ImageReveal delay={0.4} className={`relative mx-auto aspect-[4/5] w-full max-w-md ${photo ? "" : "hidden lg:block"}`}>
           {(!photo || circle) && <div aria-hidden className="absolute inset-[8%] rounded-full bg-black/15 ring-1 ring-white/25" />}
           {photo && circle ? (
             <div className="absolute inset-[8%] overflow-hidden rounded-full ring-2 ring-white/40">
