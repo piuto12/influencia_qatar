@@ -85,7 +85,8 @@ legend{padding:0 8px;font-weight:600;font-size:14px}
 const $=id=>document.getElementById(id);
 let data=null,orig='',sha=null,cfg=null,dirty=false,section=null;
 const say=(m)=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>t.classList.remove('show'),3500)};
-const pretty=k=>k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());
+const LABELS={confirmed:'Date and place are confirmed (tick to show the real date, venue and countdown)',soonDate:'Date text while not confirmed',soonPlace:'Venue text while not confirmed',soonCity:'City text while not confirmed',soonWhen:'Short line used for [when] while not confirmed',dateLabel:'Date (shown when confirmed)',venue:'Venue (shown when confirmed)',city:'City (shown when confirmed)',startIso:'Start date and time for the countdown (example 2026-12-19T09:00:00+05:30)',icsDate:'Calendar date as YYYYMMDD'};
+const pretty=k=>LABELS[k]||k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 function mark(){dirty=JSON.stringify(data,null,2)!==orig;$('state').textContent=dirty?'Unsaved changes':'Saved';$('state').classList.toggle('dirty',dirty)}
@@ -125,7 +126,8 @@ function node(parent,key,label){
   return el('div');
 }
 function showSection(k){section=k;[...$('side').children].forEach(b=>b.setAttribute('aria-current',String(b.dataset.k===k)));
-  const pane=$('pane');pane.innerHTML='';const c=el('div','card');c.append(el('h2',null,esc(pretty(k))));
+  const pane=$('pane');pane.innerHTML='';const c=el('div','card');c.append(el('h2',null,esc(k.replace(/([A-Z])/g,' $1').replace(/^./,x=>x.toUpperCase()))));
+  if(k==='event')c.append(el('p','muted','Until you tick <b>Date and place are confirmed</b>, the site shows <b>Coming soon</b> instead of the date, venue and countdown, and hides the calendar button. Tokens like [date], [venue], [city] and [when] in other texts follow this switch automatically.'));
   const v=data[k];if(v&&typeof v==='object'&&!Array.isArray(v)){for(const x in v)c.append(node(v,x))}else c.append(node(data,k));pane.append(c)}
 function open(json,sh){data=json;orig=JSON.stringify(json,null,2);sha=sh;mark();
   $('connect').classList.add('hide');$('editor').classList.remove('hide');$('actions').hidden=false;

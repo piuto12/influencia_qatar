@@ -2,7 +2,7 @@
   "site": {
     "brand": "Influencia",
     "title": "Influencia Edition 3: Programming 2027",
-    "description": "Seven hours with Dr. Rashid Gazzali to review 2026 and plan 2027. Saturday 19 December 2026 at Hotel Tiara, Calicut. 200 seats.",
+    "description": "Seven hours with Dr. Rashid Gazzali to review 2026 and plan 2027. [when]. 100 seats.",
     "accent": "#C8102E",
     "accentDark": "#A50D26"
   },
@@ -11,6 +11,7 @@
     "panelCta": "Reserve your seat"
   },
   "event": {
+    "confirmed": false,
     "kicker": "PROGRAMMING 2027",
     "title": "Influencia Edition 3",
     "dateLabel": "Saturday, 19 December 2026",
@@ -20,14 +21,18 @@
     "city": "Calicut, Kerala, India",
     "duration": "Seven hours",
     "durationNote": "With Dr. Rashid Gazzali",
-    "capacity": "200 seats"
+    "capacity": "100 seats",
+    "soonDate": "Coming soon",
+    "soonPlace": "Coming soon",
+    "soonCity": "To be announced",
+    "soonWhen": "Date and venue coming soon"
   },
   "hero": {
     "headline": "Design your 2027 in one day\nwith Dr. Rashid Gazzali",
     "sub": "Seven hours on influence, collaborative leadership and the PRP Framework. Review 2026, then leave with a plan for the year ahead.",
     "cta": "Reserve your seat on WhatsApp",
-    "proof": "Limited to 200 seats. Edition 3 of Influencia.",
-    "countdownLabel": "COUNTDOWN TO 19 DECEMBER 2026",
+    "proof": "Limited to 100 seats. Edition 3 of Influencia.",
+    "countdownLabel": "COUNTDOWN TO [date]",
     "image": "assets/speaker.webp",
     "imageAlt": "Portrait of the speaker for Influencia Edition 3",
     "imageName": "Dr. Rashid Gazzali",
@@ -85,7 +90,7 @@
         "kicker": "PROGRAMMING 2027",
         "headline": "2027",
         "big": true,
-        "sub": "Saturday 19 December 2026, Hotel Tiara, Calicut"
+        "sub": "[when]"
       }
     ]
   },
@@ -167,7 +172,6 @@
       "Entrepreneurs",
       "Corporate professionals",
       "College faculty",
-      "Students",
       "Business owners",
       "Managers and leaders",
       "General public"
@@ -184,7 +188,7 @@
     "items": [
       {
         "q": "When and where is it?",
-        "a": "Saturday 19 December 2026 at Hotel Tiara, Calicut, Kerala, India."
+        "a": "[when]."
       },
       {
         "q": "How long is the programme?",
@@ -192,7 +196,7 @@
       },
       {
         "q": "How many seats are there?",
-        "a": "200. Seats are confirmed through registration, so message the team early."
+        "a": "100. Seats are confirmed through registration, so message the team early."
       },
       {
         "q": "What does it cost?",
@@ -200,7 +204,7 @@
       },
       {
         "q": "Who should attend?",
-        "a": "Entrepreneurs, corporate professionals, college faculty, students, business owners, managers, leaders and the general public."
+        "a": "Entrepreneurs, corporate professionals, college faculty, business owners, managers and leaders, and the general public."
       },
       {
         "q": "What is the PRP Framework?",
@@ -213,15 +217,14 @@
     ]
   },
   "final": {
-    "heading": "Reserve your seat for 19 December",
-    "text": "Limited to 200 seats at Hotel Tiara, Calicut. Fill in your details and we will open WhatsApp with them ready to send.",
+    "heading": "Reserve your seat",
+    "text": "Limited to 100 seats. [when]. Fill in your details and we will open WhatsApp with them ready to send.",
     "formTitle": "Tell us who is coming",
     "formButton": "Send details on WhatsApp",
     "roles": [
       "Entrepreneur",
       "Corporate professional",
       "College faculty member",
-      "Student",
       "Business owner",
       "Manager or leader",
       "Member of the general public"
