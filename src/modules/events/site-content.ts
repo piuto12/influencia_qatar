@@ -19,7 +19,7 @@ export const edition = {
   venue: "Hotel Tiara",
   city: "Calicut, Kerala, India",
   duration: "7 hours",
-  capacity: 200,
+  capacity: 100,
 } as const;
 
 export const audience = [
